@@ -1,0 +1,27 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "Autoescuela",
+
+    'summary': "Gestión de autoescuelas: profesores, alumnos y exámenes",
+
+    'description': """
+Aplicación para gestionar una red de autoescuelas: autoescuelas, profesores,
+alumnos y exámenes. El código de examen se genera con una secuencia
+(SGE00001, SGE00002...). Incluye los perfiles Gestor y Director y un informe
+HTML/PDF por modelo.
+    """,
+
+    'author': "Álvaro Monjas, Alessandro Silva.",
+    'website': "https://github.com/",
+
+    'category': 'Autoescuela',
+    'version': '17.0.0.1.0',
+    'license': 'LGPL-3',
+
+    'depends': ['base'],
+
+    'data': [],
+
+    'application': True,
+    'installable': True,
+}
