@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Secuencia para el código del examen: SGE00001, SGE00002...
+             id: identificador único del registro en la tabla ir_sequence
+             code: código con el que se pide el siguiente número desde Python (next_by_code)
+             prefix: prefijo del código · padding: número de dígitos
+             number_next: número por el que empieza · number_increment: incremento -->
+        <record id="ir_sequence_autoescuela_examen" model="ir.sequence">
+            <field name="name">Serial Numbers</field>
+            <field name="code">autoescuela.examen</field>
+            <field name="prefix">SGE</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

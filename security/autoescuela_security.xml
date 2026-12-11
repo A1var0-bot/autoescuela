@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Categoría: hace que en Ajustes los grupos salgan como "Autoescuela / ..." -->
+    <record id="module_category_autoescuela" model="ir.module.category">
+        <field name="name">Autoescuela</field>
+        <field name="description">Permisos de la aplicación Autoescuela</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- Gestor: gestiona Alumnos, Profesores y Exámenes; solo lee Autoescuelas -->
+    <record id="group_autoescuela_gestor" model="res.groups">
+        <field name="name">Gestor</field>
+        <field name="category_id" ref="module_category_autoescuela"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Director: hereda Gestor y además gestiona Autoescuelas -->
+    <record id="group_autoescuela_director" model="res.groups">
+        <field name="name">Director</field>
+        <field name="category_id" ref="module_category_autoescuela"/>
+        <field name="implied_ids" eval="[(4, ref('group_autoescuela_gestor'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>
