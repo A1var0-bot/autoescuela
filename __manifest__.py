@@ -11,16 +11,20 @@ alumnos y exámenes. El código de examen se genera con una secuencia
 HTML/PDF por modelo.
     """,
 
-    'author': "Álvaro Monjas, Alessandro Silva",
+    'author': "Álvaro Monjas, Alessandro Silva.",
     'website': "https://github.com/",
 
     'category': 'Autoescuela',
-    'version': '17.0.0.1.1',
+    'version': '17.0.0.2.0',
     'license': 'LGPL-3',
 
     'depends': ['base'],
 
-    'data': [],
+    'data': [
+        'security/autoescuela_security.xml',
+        'security/ir.model.access.csv',
+        'data/autoescuela_sequence.xml',
+    ],
 
     'application': True,
     'installable': True,
