@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista formulario de Alumno -->
+    <record id="autoescuela_alumno_view_form" model="ir.ui.view">
+        <field name="name">autoescuela.alumno.view.form</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="arch" type="xml">
+            <form string="Alumno">
+                <sheet>
+                    <group>
+                        <group string="Información general">
+                            <field name="name"/>
+                            <field name="dni"/>
+                            <field name="domicilio"/>
+                            <field name="matricula"/>
+                            <field name="autoescuela_id"/>
+                            <field name="profesor_id"/>
+                        </group>
+                        <group>
+                            <field name="examen_ids"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista lista (tree) de Alumno -->
+    <record id="autoescuela_alumno_view_tree" model="ir.ui.view">
+        <field name="name">autoescuela.alumno.view.tree</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="arch" type="xml">
+            <tree string="Alumnos">
+                <field name="name"/>
+                <field name="dni"/>
+                <field name="domicilio"/>
+                <field name="matricula"/>
+                <field name="autoescuela_id"/>
+                <field name="profesor_id"/>
+                <field name="examen_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="autoescuela_alumno_action" model="ir.actions.act_window">
+        <field name="name">Alumnos</field>
+        <field name="res_model">autoescuela.alumno</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Matricula al primer alumno</p>
+        </field>
+    </record>
+</odoo>
