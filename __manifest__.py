@@ -15,7 +15,7 @@ HTML/PDF por modelo.
     'website': "https://github.com/",
 
     'category': 'Autoescuela',
-    'version': '17.0.0.3.0',
+    'version': '17.0.0.4.0',
     'license': 'LGPL-3',
 
     'depends': ['base'],
@@ -29,6 +29,10 @@ HTML/PDF por modelo.
         'views/autoescuela_alumno_view.xml',
         'views/autoescuela_examen_view.xml',
         'views/autoescuela_menus.xml',
+        'reports/autoescuela_autoescuela_report.xml',
+        'reports/autoescuela_profesor_report.xml',
+        'reports/autoescuela_alumno_report.xml',
+        'reports/autoescuela_examen_report.xml',
     ],
 
     'application': True,

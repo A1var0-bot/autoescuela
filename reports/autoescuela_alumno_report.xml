@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción del informe: aparece en el menú ⚙ (Imprimir) del formulario.
+         Primero se prueba con report_type = qweb-html y después se cambia a qweb-pdf. -->
+    <record id="action_report_autoescuela_alumno" model="ir.actions.report">
+        <field name="name">Informe de alumno</field>
+        <field name="model">autoescuela.alumno</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">autoescuela.report_autoescuela_alumno</field>
+        <field name="report_file">autoescuela.report_autoescuela_alumno</field>
+        <field name="print_report_name">'Informe de alumno - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_autoescuela_alumno"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla QWeb del informe -->
+    <template id="report_autoescuela_alumno">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="o.name"/>
+                        <p><strong>DNI:</strong> <span t-field="o.dni"/></p>
+                        <p><strong>Domicilio:</strong> <span t-field="o.domicilio"/></p>
+                        <p><strong>Matrícula:</strong> <span t-field="o.matricula"/></p>
+                        <p><strong>Autoescuela:</strong> <span t-field="o.autoescuela_id"/></p>
+                        <p><strong>Profesor:</strong> <span t-field="o.profesor_id"/></p>
+                        <h5 class="mt-4">Exámenes</h5>
+                        <table class="table table-sm o_main_table">
+                            <thead><tr><th>Código</th><th>Fecha</th><th>Precio</th><th>Moneda</th><th>Clases</th><th>Carnet</th><th>Aprobado</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.examen_ids" t-as="e">
+                                    <td><span t-field="e.name"/></td>
+                                    <td><span t-field="e.fecha"/></td>
+                                    <td><span t-field="e.precio"/></td>
+                                    <td><span t-field="e.moneda_id.name"/></td>
+                                    <td><span t-field="e.clases"/></td>
+                                    <td><span t-field="e.carnet"/></td>
+                                    <td><t t-if="e.aprobado">Sí</t><t t-else="">No</t></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
