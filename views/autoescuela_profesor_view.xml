@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista formulario de Profesor -->
+    <record id="autoescuela_profesor_view_form" model="ir.ui.view">
+        <field name="name">autoescuela.profesor.view.form</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="arch" type="xml">
+            <form string="Profesor">
+                <sheet>
+                    <group>
+                        <group string="Información general">
+                            <field name="name"/>
+                            <field name="dni"/>
+                            <field name="coche"/>
+                            <field name="matricula"/>
+                            <field name="autoescuela_id"/>
+                            <field name="incorporacion"/>
+                            <field name="antiguedad"/>
+                        </group>
+                        <group>
+                            <field name="alumno_ids"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista lista (tree) de Profesor -->
+    <record id="autoescuela_profesor_view_tree" model="ir.ui.view">
+        <field name="name">autoescuela.profesor.view.tree</field>
+        <field name="model">autoescuela.profesor</field>
+        <field name="arch" type="xml">
+            <tree string="Profesores">
+                <field name="name"/>
+                <field name="dni"/>
+                <field name="coche"/>
+                <field name="matricula"/>
+                <field name="autoescuela_id"/>
+                <field name="incorporacion"/>
+                <field name="antiguedad"/>
+                <field name="alumno_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="autoescuela_profesor_action" model="ir.actions.act_window">
+        <field name="name">Profesores</field>
+        <field name="res_model">autoescuela.profesor</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer profesor</p>
+        </field>
+    </record>
+</odoo>

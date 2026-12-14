@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menú raíz con icono (static/description/icon.png).
+         Solo lo ven los usuarios de los grupos de la aplicación (Director hereda Gestor). -->
+    <menuitem id="autoescuela_menu_root"
+              name="Autoescuela"
+              web_icon="autoescuela,static/description/icon.png"
+              groups="autoescuela.group_autoescuela_gestor"
+              sequence="10"/>
+
+    <!-- Submenús: uno por modelo -->
+    <menuitem id="autoescuela_menu_autoescuelas"
+              name="Autoescuelas"
+              parent="autoescuela_menu_root"
+              action="autoescuela_autoescuela_action"
+              sequence="10"/>
+
+    <menuitem id="autoescuela_menu_profesores"
+              name="Profesores"
+              parent="autoescuela_menu_root"
+              action="autoescuela_profesor_action"
+              sequence="20"/>
+
+    <menuitem id="autoescuela_menu_alumnos"
+              name="Alumnos"
+              parent="autoescuela_menu_root"
+              action="autoescuela_alumno_action"
+              sequence="30"/>
+
+    <menuitem id="autoescuela_menu_examenes"
+              name="Exámenes por Alumno"
+              parent="autoescuela_menu_root"
+              action="autoescuela_examen_action"
+              sequence="40"/>
+</odoo>
