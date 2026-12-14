@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Acción del informe: aparece en el menú ⚙ (Imprimir) del formulario.
-         Primero se prueba con report_type = qweb-html y después se cambia a qweb-pdf. -->
+         Primero se prueba con report_type = qweb-pdf y después se cambia a qweb-pdf. -->
     <record id="action_report_autoescuela_profesor" model="ir.actions.report">
         <field name="name">Informe de profesor</field>
         <field name="model">autoescuela.profesor</field>
-        <field name="report_type">qweb-html</field>
+        <field name="report_type">qweb-pdf</field>
         <field name="report_name">autoescuela.report_autoescuela_profesor</field>
         <field name="report_file">autoescuela.report_autoescuela_profesor</field>
         <field name="print_report_name">'Informe de profesor - %s' % (object.name)</field>
