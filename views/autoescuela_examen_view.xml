@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista formulario de Examen -->
+    <record id="autoescuela_examen_view_form" model="ir.ui.view">
+        <field name="name">autoescuela.examen.view.form</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <form string="Examen">
+                <sheet>
+                    <group>
+                        <group string="Información general">
+                            <field name="name"/>
+                            <field name="fecha"/>
+                            <field name="precio"/>
+                            <field name="moneda_id"/>
+                            <field name="clases"/>
+                            <field name="carnet"/>
+                            <field name="aprobado"/>
+                            <field name="alumno_id"/>
+                        </group>
+                        <group>
+                            <field name="autoescuela_ids"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista lista (tree) de Examen -->
+    <record id="autoescuela_examen_view_tree" model="ir.ui.view">
+        <field name="name">autoescuela.examen.view.tree</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <tree string="Exámenes">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="precio" sum="Total"/>
+                <field name="moneda_id"/>
+                <field name="clases" sum="Total"/>
+                <field name="carnet"/>
+                <field name="aprobado"/>
+                <field name="alumno_id"/>
+                <field name="autoescuela_ids"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista calendario: el texto de cada examen es su display_name
+         ('Código Examen: SGE00001 - Carnet: B'), calculado en models.py -->
+    <record id="autoescuela_examen_view_calendar" model="ir.ui.view">
+        <field name="name">autoescuela.examen.view.calendar</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <calendar string="Exámenes" date_start="fecha" mode="month" color="alumno_id">
+                <field name="alumno_id"/>
+                <field name="aprobado"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista de búsqueda: filtro (agrupación) por carnet -->
+    <record id="autoescuela_examen_view_search" model="ir.ui.view">
+        <field name="name">autoescuela.examen.view.search</field>
+        <field name="model">autoescuela.examen</field>
+        <field name="arch" type="xml">
+            <search string="Buscar exámenes">
+                <field name="name"/>
+                <field name="alumno_id"/>
+                <field name="carnet"/>
+                <filter name="filter_aprobados" string="Aprobados" domain="[('aprobado', '=', True)]"/>
+                <filter name="filter_no_aprobados" string="No aprobados" domain="[('aprobado', '=', False)]"/>
+                <group expand="1" string="Agrupar por">
+                    <filter name="group_carnet" string="Carnet" context="{'group_by': 'carnet'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- search_default_group_carnet = 1 -> el filtro Carnet viene activado por defecto -->
+    <record id="autoescuela_examen_action" model="ir.actions.act_window">
+        <field name="name">Exámenes</field>
+        <field name="res_model">autoescuela.examen</field>
+        <field name="view_mode">tree,form,calendar</field>
+        <field name="search_view_id" ref="autoescuela_examen_view_search"/>
+        <field name="context">{'search_default_group_carnet': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Registra el primer examen</p>
+        </field>
+    </record>
+</odoo>
